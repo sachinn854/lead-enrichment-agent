@@ -1,0 +1,9 @@
+playwright>=1.45
+beautifulsoup4>=4.12
+lxml>=5.0
+markdownify>=0.13
+openai>=1.40
+pydantic>=2.7
+python-dotenv>=1.0
+tenacity>=8.3
+pytest>=8.0
