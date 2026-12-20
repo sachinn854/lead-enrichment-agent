@@ -11,6 +11,7 @@ from lead_agent.fetcher import Browser
 from lead_agent.grounding import blend_confidence, ground
 from lead_agent.harvest import harvest
 from lead_agent.schemas import DomainResult, Hints, PageResult, RunOutput, UsageInfo
+from lead_agent.search import fill_linkedin
 
 logger = logging.getLogger(__name__)
 
@@ -62,7 +63,7 @@ def _status(result: DomainResult) -> str:
     return "ok" if fields_filled else "partial"
 
 
-def run_domain(domain: str, browser: Browser) -> DomainResult:
+def run_domain(domain: str, browser: Browser, enable_search: bool = False) -> DomainResult:
     clean_domain = _clean_domain(domain)
     result = DomainResult(domain=clean_domain, status="failed")
     try:
@@ -107,8 +108,13 @@ def run_domain(domain: str, browser: Browser) -> DomainResult:
         result.target_audience = grounded.target_audience
         result.contact_emails = grounded.contact_emails
         result.leadership = grounded.leadership
+        if enable_search and result.leadership:
+            company = clean_domain.split(".")[0]
+            result.leadership, lookups = fill_linkedin(result.leadership, company)
+            logger.info("Search made %d LinkedIn lookups for %s", lookups, clean_domain)
+        final_intel = grounded.model_copy(update={"leadership": result.leadership})
         result.data_confidence_score = blend_confidence(
-            intel.data_confidence_score, grounded, len(result.pages_fetched), pages_total
+            intel.data_confidence_score, final_intel, len(result.pages_fetched), pages_total
         )
         result.status = _status(result)
         logger.info(
@@ -127,14 +133,14 @@ def run_domain(domain: str, browser: Browser) -> DomainResult:
         return result
 
 
-def run_all(domains: list[str]) -> RunOutput:
+def run_all(domains: list[str], enable_search: bool = False) -> RunOutput:
     results: list[DomainResult] = []
     with Browser() as browser:
         for index, domain in enumerate(domains):
             if index > 0:
                 time.sleep(config.SLEEP_BETWEEN_DOMAINS_S)
             logger.info("Processing domain %s", domain)
-            results.append(run_domain(domain, browser))
+            results.append(run_domain(domain, browser, enable_search))
 
     totals = UsageInfo(
         prompt_tokens=sum(r.usage.prompt_tokens for r in results),

@@ -25,6 +25,11 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Where to write the JSON result (default: output/output.json)",
     )
     parser.add_argument("--verbose", action="store_true", help="Enable debug logging")
+    parser.add_argument(
+        "--enable-search",
+        action="store_true",
+        help="Bonus: use Tavily to look up missing LinkedIn URLs (needs TAVILY_API_KEY)",
+    )
     return parser.parse_args(argv)
 
 
@@ -60,7 +65,7 @@ def main(argv: list[str] | None = None) -> int:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
         datefmt="%H:%M:%S",
     )
-    run = run_all(args.domains)
+    run = run_all(args.domains, enable_search=args.enable_search)
     output_path = Path(args.output)
     write_output(run, output_path)
     print_summary(run)
