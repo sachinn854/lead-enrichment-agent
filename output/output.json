@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:32:10.389446+00:00",
+  "generated_at": "2026-12-20T15:40:28.039890+00:00",
   "model": "openai/gpt-4o-mini",
   "results": [
     {
@@ -24,20 +24,20 @@
         {
           "name": "Abhinav Asthana",
           "title": "CEO and co-founder",
-          "linkedin_url": null
+          "linkedin_url": "https://linkedin.com/in/abhinavasthana"
         },
         {
           "name": "Ankit Sobti",
           "title": "Co-founder",
-          "linkedin_url": null
+          "linkedin_url": "https://linkedin.com/in/ankit-sobti"
         },
         {
           "name": "Abhijit Kane",
           "title": "Co-founder",
-          "linkedin_url": null
+          "linkedin_url": "https://linkedin.com/in/abhijitkane"
         }
       ],
-      "data_confidence_score": 0.9,
+      "data_confidence_score": 0.96,
       "errors": [],
       "usage": {
         "prompt_tokens": 4329,
@@ -57,7 +57,7 @@
         "https://supabase.com/contact/sales"
       ],
       "pages_failed": [],
-      "company_overview": "Supabase is an open-source platform that provides a complete backend solution for applications, built on top of a Postgres database. It offers features such as authentication, instant APIs, real-time capabilities, and storage, enabling developers to build production-grade applications quickly.",
+      "company_overview": "Supabase is an open-source platform that provides a complete backend solution for applications, built on top of a Postgres database. It offers features such as authentication, instant APIs, real-time capabilities, and storage, enabling developers to build production-grade applications quickly and efficiently.",
       "target_audience": "Developers building applications with a focus on speed and scalability.",
       "contact_emails": [
         "abuse@supabase.com",
@@ -71,9 +71,9 @@
       "errors": [],
       "usage": {
         "prompt_tokens": 4053,
-        "completion_tokens": 148,
+        "completion_tokens": 150,
         "llm_calls": 1,
-        "estimated_cost_usd": 0.000697
+        "estimated_cost_usd": 0.000698
       }
     },
     {
@@ -102,8 +102,8 @@
   ],
   "totals": {
     "prompt_tokens": 12521,
-    "completion_tokens": 431,
+    "completion_tokens": 433,
     "llm_calls": 3,
-    "estimated_cost_usd": 0.002137
+    "estimated_cost_usd": 0.002138
   }
 }
