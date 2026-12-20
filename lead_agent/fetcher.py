@@ -106,8 +106,9 @@ class Browser:
             logger.warning("Timeout fetching %s", url)
             return PageResult(url=url, error=f"timeout after {config.NAV_TIMEOUT_MS} ms")
         except PlaywrightError as exc:
-            logger.warning("Failed fetching %s: %s", url, exc)
-            return PageResult(url=url, error=f"fetch error: {exc}")
+            detail = str(exc).splitlines()[0]
+            logger.warning("Failed fetching %s: %s", url, detail)
+            return PageResult(url=url, error=f"fetch error: {detail}")
         finally:
             page.close()
 
