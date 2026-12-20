@@ -8,8 +8,10 @@ logger = logging.getLogger(__name__)
 
 def _price_for(model: str) -> tuple[float, float] | None:
     name = model.lower()
+    if name.endswith(":free"):
+        return None
     for key, price in config.PRICING.items():
-        if name == key or name.startswith(key):
+        if key in name:
             return price
     return None
 

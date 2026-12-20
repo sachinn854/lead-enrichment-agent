@@ -89,6 +89,7 @@ Then open `.env` and fill in one provider block. Any OpenAI-compatible endpoint 
 | OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
 | Groq (free tier) | `https://api.groq.com/openai/v1` | `llama-3.3-70b-versatile` |
 | Ollama (local) | `http://localhost:11434/v1` | `llama3.1` |
+| OpenRouter | `https://openrouter.ai/api/v1` | `openai/gpt-4o-mini` (cheap; `:free` models also work) |
 
 Set `LLM_API_KEY` in `.env` (for Ollama, any string such as `ollama`). Secrets live only in `.env`, which is git-ignored.
 
