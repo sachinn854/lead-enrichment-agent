@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T15:40:28.039890+00:00",
+  "generated_at": "2026-12-21T10:23:03.658092+00:00",
   "model": "openai/gpt-4o-mini",
   "results": [
     {
@@ -10,11 +10,11 @@
         "https://www.postman.com/company/about-postman/",
         "https://www.postman.com/company/contact-us/",
         "https://www.postman.com/company/contact-sales/",
-        "https://www.postman.com/solutions/partner-api-management/"
+        "https://www.postman.com/pricing/"
       ],
       "pages_failed": [],
       "company_overview": "Postman is an API platform for building and using APIs. It simplifies each step of the API lifecycle and streamlines collaboration to create better APIs faster.",
-      "target_audience": "Developers and organizations managing APIs",
+      "target_audience": "Developers and organizations building APIs",
       "contact_emails": [
         "info@postman.com",
         "help@postman.com",
@@ -40,10 +40,10 @@
       "data_confidence_score": 0.96,
       "errors": [],
       "usage": {
-        "prompt_tokens": 4329,
+        "prompt_tokens": 4465,
         "completion_tokens": 199,
         "llm_calls": 1,
-        "estimated_cost_usd": 0.000769
+        "estimated_cost_usd": 0.000789
       }
     },
     {
@@ -52,13 +52,13 @@
       "pages_fetched": [
         "https://supabase.com/",
         "https://supabase.com/company",
-        "https://supabase.com/solutions/innovation-teams",
         "https://supabase.com/contact-us",
-        "https://supabase.com/contact/sales"
+        "https://supabase.com/contact/sales",
+        "https://supabase.com/pricing"
       ],
       "pages_failed": [],
-      "company_overview": "Supabase is an open-source platform that provides a complete backend solution for applications, built on top of a Postgres database. It offers features such as authentication, instant APIs, real-time capabilities, and storage, enabling developers to build production-grade applications quickly and efficiently.",
-      "target_audience": "Developers building applications with a focus on speed and scalability.",
+      "company_overview": "Supabase is an open-source platform that provides developers with a complete backend solution, including a Postgres database, authentication, instant APIs, and real-time capabilities. It enables users to build production-grade applications quickly and efficiently.",
+      "target_audience": "Developers building applications with a backend.",
       "contact_emails": [
         "abuse@supabase.com",
         "help-events@supabase.com",
@@ -70,10 +70,10 @@
       "data_confidence_score": 0.75,
       "errors": [],
       "usage": {
-        "prompt_tokens": 4053,
-        "completion_tokens": 150,
+        "prompt_tokens": 4288,
+        "completion_tokens": 137,
         "llm_calls": 1,
-        "estimated_cost_usd": 0.000698
+        "estimated_cost_usd": 0.000725
       }
     },
     {
@@ -101,9 +101,9 @@
     }
   ],
   "totals": {
-    "prompt_tokens": 12521,
-    "completion_tokens": 433,
+    "prompt_tokens": 12892,
+    "completion_tokens": 420,
     "llm_calls": 3,
-    "estimated_cost_usd": 0.002138
+    "estimated_cost_usd": 0.002185
   }
 }

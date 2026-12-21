@@ -107,6 +107,18 @@ python main.py --output output/my_run.json --verbose
 
 The run prints a summary table and writes `output/output.json`.
 
+### Tested on additional sites
+
+To check generalisation beyond the three required domains, the same command was run on three more sites (saved separately in `output/extra_test.json`, with `--enable-search`):
+
+| Domain | Status | Pages | Confidence | Notes |
+|---|---|---|---|---|
+| cal.com | ok | 5 | 0.96 | About/teams/contact pages found; 6 people with on-site LinkedIn URLs |
+| resend.com | ok | 5 | 0.96 | About page; 3 founders, LinkedIn URLs filled via `--enable-search` |
+| stripe.com | partial | 5 | 0.75 | No leadership listed on the site; locale-prefixed `/in/...` pages handled |
+
+Total for this extra run: 15,418 tokens, estimated cost $0.002620.
+
 ## Output format
 
 ```json
@@ -169,6 +181,7 @@ The run prints a summary table and writes `output/output.json`.
 | One LLM call per domain | Lowest cost and latency; context is already trimmed to ≤ ~5k tokens. |
 | Also strip `<pre>`, `<code>` blocks and image markdown in the cleaner | Code samples and image URLs are noise for lead enrichment and inflate tokens. |
 | Single-word subpage paths score +1 | `/team` and `/about` both score 11 and rank above deeper paths. Ties are broken by shorter path, so `/team` can come before `/about`. |
+| Keywords match path segments, not raw substrings | `/about`, `/about-us`, `/teams` match, but `/money-management/availability` does not falsely match `management` (found while testing stripe.com). |
 | Optional `--enable-search` Tavily lookup (off by default) | Fills missing LinkedIn URLs for known leadership only when the URL is a `linkedin.com/in/` profile and the result title contains the person's name. Off by default so the main flow stays simple and free. |
 
 ## Error handling

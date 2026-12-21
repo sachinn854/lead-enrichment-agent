@@ -49,7 +49,7 @@ def _cap_pages(pages: list[tuple[str, str]]) -> list[tuple[str, str]]:
     return capped
 
 
-def _status(result: DomainResult) -> str:
+def decide_status(result: DomainResult) -> str:
     fields_filled = all(
         [
             result.company_overview,
@@ -116,7 +116,7 @@ def run_domain(domain: str, browser: Browser, enable_search: bool = False) -> Do
         result.data_confidence_score = blend_confidence(
             intel.data_confidence_score, final_intel, len(result.pages_fetched), pages_total
         )
-        result.status = _status(result)
+        result.status = decide_status(result)
         logger.info(
             "Domain %s done: status=%s pages_ok=%d pages_failed=%d confidence=%.2f",
             clean_domain,

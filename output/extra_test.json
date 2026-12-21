@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-21T10:25:05.047381+00:00",
+  "model": "openai/gpt-4o-mini",
+  "results": [
+    {
+      "domain": "cal.com",
+      "status": "ok",
+      "pages_fetched": [
+        "https://cal.com/",
+        "https://cal.com/about",
+        "https://cal.com/teams",
+        "https://cal.com/scheduling/people-operations",
+        "https://cal.com/contact"
+      ],
+      "pages_failed": [],
+      "company_overview": "Cal.com is a scheduling platform that helps individuals and teams manage their bookings efficiently. It offers features like booking links, routing, workflows, and integrations to streamline the scheduling process.",
+      "target_audience": "Individuals and teams needing scheduling solutions.",
+      "contact_emails": [
+        "support@cal.com"
+      ],
+      "leadership": [
+        {
+          "name": "Peer Richelsen",
+          "title": "Co-founder and Chairman",
+          "linkedin_url": "https://linkedin.com/in/peer-richelsen-221233138"
+        },
+        {
+          "name": "Bailey Pumfleet",
+          "title": "Co-founder and CEO",
+          "linkedin_url": "https://linkedin.com/in/baileypumfleet"
+        },
+        {
+          "name": "Alexandra Nunez",
+          "title": "Chief of Staff",
+          "linkedin_url": "https://linkedin.com/in/alexnunez-cal"
+        },
+        {
+          "name": "Anik Dhabal Babu",
+          "title": "Software Engineer",
+          "linkedin_url": "https://linkedin.com/in/anik-dhabal-babu-68b4151b9"
+        },
+        {
+          "name": "Hariom Balhara",
+          "title": "Software Engineer",
+          "linkedin_url": "https://linkedin.com/in/hariom-9b6b64204"
+        },
+        {
+          "name": "Joe Au-Yeung",
+          "title": "Enterprise Engineer",
+          "linkedin_url": "https://linkedin.com/in/joeauyeung"
+        }
+      ],
+      "data_confidence_score": 0.96,
+      "errors": [],
+      "usage": {
+        "prompt_tokens": 5426,
+        "completion_tokens": 366,
+        "llm_calls": 1,
+        "estimated_cost_usd": 0.001033
+      }
+    },
+    {
+      "domain": "resend.com",
+      "status": "ok",
+      "pages_fetched": [
+        "https://resend.com/",
+        "https://resend.com/about",
+        "https://resend.com/pricing",
+        "https://resend.com/customers",
+        "https://resend.com/products/inboxes"
+      ],
+      "pages_failed": [],
+      "company_overview": "Resend is a modern email sending platform designed for developers, enabling them to deliver transactional and marketing emails effectively. It aims to improve email deliverability and user experience by providing tools that integrate seamlessly into existing workflows.",
+      "target_audience": "Developers building email solutions",
+      "contact_emails": [
+        "agent@resend.dev",
+        "bu@resend.com",
+        "delivered@resend.dev",
+        "onboarding@resend.dev",
+        "zeh@resend.com"
+      ],
+      "leadership": [
+        {
+          "name": "Zeno Rocha",
+          "title": null,
+          "linkedin_url": "https://linkedin.com/in/zenorocha"
+        },
+        {
+          "name": "Bu Kinoshita",
+          "title": null,
+          "linkedin_url": "https://linkedin.com/in/bkinoshita"
+        },
+        {
+          "name": "Jonni Lundy",
+          "title": null,
+          "linkedin_url": "https://linkedin.com/in/jonnilundy"
+        }
+      ],
+      "data_confidence_score": 0.96,
+      "errors": [],
+      "usage": {
+        "prompt_tokens": 5253,
+        "completion_tokens": 217,
+        "llm_calls": 1,
+        "estimated_cost_usd": 0.000918
+      }
+    },
+    {
+      "domain": "stripe.com",
+      "status": "partial",
+      "pages_fetched": [
+        "https://stripe.com/in",
+        "https://stripe.com/in/about",
+        "https://stripe.com/in/contact/sales",
+        "https://stripe.com/in/pricing",
+        "https://stripe.com/in/products"
+      ],
+      "pages_failed": [],
+      "company_overview": "Stripe is a financial services platform that helps all types of businesses accept payments, build flexible billing models and manage money movement. It provides programmable financial infrastructure to make it easier and cheaper for any business to start and scale.",
+      "target_audience": "Businesses of all sizes",
+      "contact_emails": [
+        "jane.diaz@stripe.com"
+      ],
+      "leadership": [],
+      "data_confidence_score": 0.75,
+      "errors": [],
+      "usage": {
+        "prompt_tokens": 4055,
+        "completion_tokens": 101,
+        "llm_calls": 1,
+        "estimated_cost_usd": 0.000669
+      }
+    }
+  ],
+  "totals": {
+    "prompt_tokens": 14734,
+    "completion_tokens": 684,
+    "llm_calls": 3,
+    "estimated_cost_usd": 0.00262
+  }
+}

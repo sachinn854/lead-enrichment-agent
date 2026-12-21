@@ -37,3 +37,18 @@ def test_max_four_subpages():
     html = '<a href="/about">a</a><a href="/team">t</a><a href="/contact">c</a><a href="/pricing">p</a><a href="/company">co</a>'
     urls = discover(html, "https://acme.com")
     assert len(urls) == 4
+
+
+def test_keywords_match_path_segments_not_substrings():
+    html = (
+        '<a href="/about">about</a>'
+        '<a href="/money-management/availability">money</a>'
+        '<a href="/guides/introduction-to-risk-management">risk</a>'
+        '<a href="/contact-us">contact</a>'
+        '<a href="/teams">teams</a>'
+    )
+    urls = discover(html, "https://stripe.com")
+    assert "https://stripe.com/about" in urls
+    assert "https://stripe.com/contact-us" in urls
+    assert "https://stripe.com/teams" in urls
+    assert not any("money-management" in u or "risk-management" in u for u in urls)

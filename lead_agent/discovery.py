@@ -17,17 +17,26 @@ def _base_host(base_url: str) -> str:
     return host[4:] if host.startswith("www.") else host
 
 
+def _segment_matches(segment: str, keyword: str) -> bool:
+    return (
+        segment == keyword
+        or segment == keyword + "s"
+        or segment.startswith(keyword + "-")
+    )
+
+
 def score_path(path: str) -> int:
-    lower = path.lower()
-    if any(word in lower for word in config.EXCLUDED_KEYWORDS):
+    segments = [seg for seg in path.lower().split("/") if seg]
+    if any(
+        _segment_matches(seg, word) for seg in segments for word in config.EXCLUDED_KEYWORDS
+    ):
         return 0
     best = 0
     for keyword, score in config.KEYWORD_SCORES.items():
-        if keyword in lower and score > best:
+        if any(_segment_matches(seg, keyword) for seg in segments) and score > best:
             best = score
     if best == 0:
         return 0
-    segments = [seg for seg in lower.split("/") if seg]
     if len(segments) == 1:
         best += 1
     return best
